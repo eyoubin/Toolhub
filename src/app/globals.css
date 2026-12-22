@@ -1,0 +1,255 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-plex-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.55);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.35);
+  --radius-2xl: calc(var(--radius) * 1.75);
+  --radius-3xl: calc(var(--radius) * 2.1);
+  --radius-4xl: calc(var(--radius) * 2.5);
+}
+
+:root {
+  /* Buddy theme per DESIGN (2).md — approved 2026-11-28 */
+  /* All values use hex (previous oklch palette converted to hex for one consistent format). */
+  --background: #fcfcfd;
+  --foreground: #151720;
+  --card: #fcfcfd;
+  --card-foreground: #1d2130;
+  --popover: #fcfcfd;
+  --popover-foreground: #1d2130;
+  --primary: #bfff5a;
+  --primary-foreground: #0a0d16;
+  --secondary: #ebeef7;
+  --secondary-foreground: #1d2130;
+  --muted: #ebeef7;
+  --muted-foreground: #6b6d72;
+  --accent: #d8fbed;
+  --accent-foreground: #0b3d28;
+  --destructive: #dc2626;
+  --border: #d5d9e8;
+  --input: #ebeef7;
+  --ring: #1a67fd;
+  --link: #1a67fd;
+  --chart-1: #3d6df2;
+  --chart-2: #0fa3b8;
+  --chart-3: #d09423;
+  --chart-4: #a259d9;
+  --chart-5: #d24d43;
+  /* Radius ladder math: sm=0.55r, md=0.75r, lg=r, xl=1.35r, 2xl=1.75r, 3xl=2.1r, 4xl=2.5r.
+     Card tier must land at 24px: rounded-2xl = 1.75r -> r = 24 / 1.75 = 13.71px (0.857rem).
+     Yields: rounded-xl = 18.5px, rounded-2xl = 24px (card tier), rounded-3xl = 28.8px. */
+  --radius: 0.857rem;
+  --sidebar: #f2f4fb;
+  --sidebar-foreground: #1d2130;
+  --sidebar-primary: #1a67fd;
+  --sidebar-primary-foreground: #fcfcfd;
+  --sidebar-accent: #d8fbed;
+  --sidebar-accent-foreground: #0b3d28;
+  --sidebar-border: #d5d9e8;
+  --sidebar-ring: #1a67fd;
+}
+
+.dark {
+  /* Buddy theme per DESIGN (2).md — approved 2026-11-28 */
+  --background: #0a0d16;
+  --foreground: #fcfcfd;
+  --card: #151720;
+  --card-foreground: #fcfcfd;
+  --popover: #151720;
+  --popover-foreground: #fcfcfd;
+  --primary: #bfff5a;
+  --primary-foreground: #0a0d16;
+  --secondary: #1d2130;
+  --secondary-foreground: #fcfcfd;
+  --muted: #1d2130;
+  --muted-foreground: #d6d6d7;
+  --accent: #0b3d28;
+  --accent-foreground: #d8fbed;
+  --destructive: #ef4444;
+  --border: #232838;
+  --input: #1d2130;
+  --ring: #46d8ff;
+  --link: #46d8ff;
+  --chart-1: #6b9bf7;
+  --chart-2: #33bdcf;
+  --chart-3: #e5a940;
+  --chart-4: #bd7be0;
+  --chart-5: #e0685a;
+  --sidebar: #151720;
+  --sidebar-foreground: #fcfcfd;
+  --sidebar-primary: #bfff5a;
+  --sidebar-primary-foreground: #0a0d16;
+  --sidebar-accent: #0b3d28;
+  --sidebar-accent-foreground: #d8fbed;
+  --sidebar-border: #232838;
+  --sidebar-ring: #46d8ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+    scroll-padding-top: 4.5rem;
+  }
+  body {
+    @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+}
+
+.workbench-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 52%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 52%, transparent) 1px, transparent 1px),
+    radial-gradient(circle at 78% 30%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 34%);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+  mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Buddy decorative utilities per DESIGN (2).md — harvested from design-preview/buddy.css */
+.grid-paper {
+  background-image:
+    linear-gradient(to right, rgba(235, 238, 247, 0.6) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(235, 238, 247, 0.6) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.dark .grid-paper {
+  background-image:
+    linear-gradient(to right, rgba(125, 137, 170, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 137, 170, 0.14) 1px, transparent 1px);
+}
+.brushstroke {
+  display: inline-block;
+  height: 3px;
+  background-image: linear-gradient(90deg, #46d8ff, #19f79a, #e5ed38, #ff9dec);
+}
+.card-arc {
+  position: relative;
+}
+.card-arc::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--arc-gradient, linear-gradient(90deg, #46d8ff, #19f79a, #e5ed38, #ff9dec));
+}
+.card-arc-cyan {
+  --arc-gradient: linear-gradient(90deg, #7ae3ff, #46d8ff);
+}
+.card-arc-mint {
+  --arc-gradient: linear-gradient(90deg, #5df7b6, #19f79a);
+}
+.card-arc-citron {
+  --arc-gradient: linear-gradient(90deg, #ecf174, #e5ed38);
+}
+.card-arc-orchid {
+  --arc-gradient: linear-gradient(90deg, #ffb5f1, #ff9dec);
+}
+.glow-cyan {
+  box-shadow:
+    rgba(29, 33, 48, 0.08) 0px 0px 0px 1px,
+    rgba(29, 33, 48, 0.04) 0px 1px 1px -1px,
+    rgba(29, 33, 48, 0.04) 0px 2px 2px -1px,
+    rgba(29, 33, 48, 0.04) 0px 3px 3px -1.5px,
+    rgba(29, 33, 48, 0.04) 0px 5px 5px -2.5px,
+    rgba(70, 216, 255, 0.08) 0px 10px 10px -5px,
+    rgba(70, 216, 255, 0.08) 0px 24px 24px -8px;
+}
+.glow-mint {
+  box-shadow:
+    rgba(29, 33, 48, 0.08) 0px 0px 0px 1px,
+    rgba(29, 33, 48, 0.04) 0px 1px 1px -1px,
+    rgba(29, 33, 48, 0.04) 0px 2px 2px -1px,
+    rgba(29, 33, 48, 0.04) 0px 3px 3px -1.5px,
+    rgba(29, 33, 48, 0.04) 0px 5px 5px -2.5px,
+    rgba(25, 247, 154, 0.08) 0px 10px 10px -5px,
+    rgba(25, 247, 154, 0.08) 0px 24px 24px -8px;
+}
+.glow-citron {
+  box-shadow:
+    rgba(29, 33, 48, 0.08) 0px 0px 0px 1px,
+    rgba(29, 33, 48, 0.04) 0px 1px 1px -1px,
+    rgba(29, 33, 48, 0.04) 0px 2px 2px -1px,
+    rgba(29, 33, 48, 0.04) 0px 3px 3px -1.5px,
+    rgba(29, 33, 48, 0.04) 0px 5px 5px -2.5px,
+    rgba(229, 237, 56, 0.08) 0px 10px 10px -5px,
+    rgba(229, 237, 56, 0.08) 0px 24px 24px -8px;
+}
+.glow-orchid {
+  box-shadow:
+    rgba(29, 33, 48, 0.08) 0px 0px 0px 1px,
+    rgba(29, 33, 48, 0.04) 0px 1px 1px -1px,
+    rgba(29, 33, 48, 0.04) 0px 2px 2px -1px,
+    rgba(29, 33, 48, 0.04) 0px 3px 3px -1.5px,
+    rgba(29, 33, 48, 0.04) 0px 5px 5px -2.5px,
+    rgba(255, 157, 236, 0.08) 0px 10px 10px -5px,
+    rgba(255, 157, 236, 0.08) 0px 24px 24px -8px;
+}
+.shot-shadow {
+  box-shadow:
+    rgba(29, 33, 48, 0.04) 0px 3px 3px -1px,
+    rgba(29, 33, 48, 0.04) 0px 6px 6px -3px,
+    rgba(29, 33, 48, 0.04) 0px 12px 12px -6px,
+    rgba(29, 33, 48, 0.04) 0px 24px 24px -12px,
+    rgba(29, 33, 48, 0.04) 0px 32px 32px -16px;
+}
